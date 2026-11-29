@@ -3,7 +3,9 @@
   if (!group) return;
 
   const items = [...group.querySelectorAll(".jelly-radio__item")];
-  const motions = items.map((item) => item.querySelector(".jelly-radio__motion"));
+  const motions = items.map((item) =>
+    item.querySelector(".jelly-radio__motion"),
+  );
   if (items.length < 2 || motions.some((motion) => !motion)) return;
 
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -48,7 +50,13 @@
   function paint(index) {
     const s = state[index];
     motions[index].style.transform =
-      "translateX(" + s.x.toFixed(3) + "px) scale(" + s.sx.toFixed(4) + ", " + s.sy.toFixed(4) + ")";
+      "translateX(" +
+      s.x.toFixed(3) +
+      "px) scale(" +
+      s.sx.toFixed(4) +
+      ", " +
+      s.sy.toFixed(4) +
+      ")";
   }
 
   function settled(s) {
@@ -129,7 +137,8 @@
     shown = selected;
     const rtl = getComputedStyle(group).direction === "rtl";
     const widths = motions.map((motion) => motion.offsetWidth);
-    const push = selected < 0 ? 0 : ((widths[selected] || 0) * swell) / 2 + barge;
+    const push =
+      selected < 0 ? 0 : ((widths[selected] || 0) * swell) / 2 + barge;
     const now = performance.now();
 
     items.forEach((item, index) => {
@@ -137,7 +146,8 @@
       item.dataset.on = on ? "true" : "false";
       const s = state[index];
       const far = selected < 0 ? 0 : Math.abs(index - selected);
-      const dir = selected < 0 ? 0 : Math.sign(index - selected) * (rtl ? -1 : 1);
+      const dir =
+        selected < 0 ? 0 : Math.sign(index - selected) * (rtl ? -1 : 1);
       const x = dir * push;
       const scale = selected < 0 ? 1 : on ? 1 + swell : 1 - shrink;
       const k = stiffness * (1 - 0.12 * Math.min(far, 3));
@@ -154,7 +164,7 @@
       s.sxSpring = spring(
         k * (1 + 0.24 * jelly),
         0.9 - 0.1 * jelly,
-        Math.min(0.85, bounce + 0.3 * jelly)
+        Math.min(0.85, bounce + 0.3 * jelly),
       );
       s.sySpring = spring(k * (1 - 0.14 * jelly), 0.9 + 0.05 * jelly, bounce);
       s.started = now;
