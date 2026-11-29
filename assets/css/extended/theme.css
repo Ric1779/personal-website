@@ -3,6 +3,16 @@
   --footer-height: 0px;
 }
 
+:root[data-theme="dark"] {
+  --theme: #120f17;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] {
+    --theme: #000000;
+  }
+}
+
 /* Keep navbar width stable when scrollbar appears/disappears between pages */
 html {
   overflow-y: auto;

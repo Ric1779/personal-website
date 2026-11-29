@@ -216,13 +216,27 @@
   user-select: none;
 }
 
-.highlight pre.chroma .line .cl,
+.highlight pre.chroma .line {
+  width: 100%;
+}
+
+.highlight pre.chroma .line .cl {
+  flex: 1;
+  width: 100%;
+  padding: 0 1rem 0 0.35rem;
+  transition: background-color 0.12s ease;
+}
+
+.highlight pre.chroma .line:hover .cl {
+  background: rgba(229, 231, 235, 0.08);
+}
+
 .chroma .ln {
-  padding: 0 1.15rem;
+  padding: 0 0.45rem;
 }
 
 .chroma .lnt {
-  padding: 0 0.85rem 0 1.15rem;
+  padding: 0 0.4rem 0 0.65rem;
 }
 
 .md-content .highlight table,
@@ -241,7 +255,7 @@
 
 .md-content .highlight td:first-child,
 .post-content .highlight td:first-child {
-  width: 3.25rem;
+  width: 2.55rem;
 }
 
 .md-content .highlight td:last-child,

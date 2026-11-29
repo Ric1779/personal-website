@@ -1,0 +1,44 @@
+{{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections }}
+{{- if and (gt (len $pages) 1) (in $pages .) }}
+<nav class="paginav" aria-label="More posts">
+  {{- with $pages.Next . }}
+  <a class="prev" href="{{ .Permalink }}">
+    <span class="paginav-icon" aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M15 6 9 12l6 6" />
+      </svg>
+    </span>
+    <span class="paginav-text">
+      <span class="title">Previous</span>
+      <span class="paginav-name">{{ .Title }}</span>
+    </span>
+  </a>
+  {{- end }} {{- with $pages.Prev . }}
+  <a class="next" href="{{ .Permalink }}">
+    <span class="paginav-text">
+      <span class="title"> Next</span>
+      <span class="paginav-name">{{ .Title }}</span>
+    </span>
+    <span class="paginav-icon" aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m9 6 6 6-6 6" />
+      </svg>
+    </span>
+  </a>
+  {{- end }}
+</nav>
+{{- end }}

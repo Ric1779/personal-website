@@ -1,13 +1,89 @@
-/* List cards (blogs, projects, etc.) — border highlight only, no lift */
-/* Hover border colors: params.postEntry.hoverBorder in hugo.yaml */
+/* List cards (blogs, projects, etc.) — background change on hover, no lift */
+:root[data-theme="dark"] .post-entry {
+  background: #1b1820;
+}
+
+:root[data-theme="dark"] .post-entry:hover,
+:root[data-theme="dark"] .post-entry:focus-within {
+  background: #37353b;
+}
+
+:root[data-theme="dark"] .post-entry:hover :is(h2, .entry-hint),
+:root[data-theme="dark"] .post-entry:focus-within :is(h2, .entry-hint) {
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .post-entry:hover :is(.entry-content, .entry-content p, .entry-footer, .entry-footer span),
+:root[data-theme="dark"] .post-entry:focus-within :is(.entry-content, .entry-content p, .entry-footer, .entry-footer span) {
+  color: #e4e4e7;
+}
+
+:root[data-theme="light"] .post-entry:hover,
+:root[data-theme="light"] .post-entry:focus-within {
+  background: #e4e2e7;
+}
+
+:root[data-theme="light"] .post-entry:hover :is(h2, .entry-hint),
+:root[data-theme="light"] .post-entry:focus-within :is(h2, .entry-hint) {
+  color: #111111;
+}
+
+:root[data-theme="light"] .post-entry:hover :is(.entry-content, .entry-content p, .entry-footer, .entry-footer span),
+:root[data-theme="light"] .post-entry:focus-within :is(.entry-content, .entry-content p, .entry-footer, .entry-footer span) {
+  color: #3a3a40;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] .post-entry {
+    background: #1b1820;
+  }
+
+  :root[data-theme="auto"] .post-entry:hover,
+  :root[data-theme="auto"] .post-entry:focus-within {
+    background: #37353b;
+  }
+
+  :root[data-theme="auto"] .post-entry:hover :is(h2, .entry-hint),
+  :root[data-theme="auto"] .post-entry:focus-within :is(h2, .entry-hint) {
+    color: #ffffff;
+  }
+
+  :root[data-theme="auto"] .post-entry:hover :is(.entry-content, .entry-content p, .entry-footer, .entry-footer span),
+  :root[data-theme="auto"] .post-entry:focus-within :is(.entry-content, .entry-content p, .entry-footer, .entry-footer span) {
+    color: #e4e4e7;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root[data-theme="auto"] .post-entry:hover,
+  :root[data-theme="auto"] .post-entry:focus-within {
+    background: #e4e2e7;
+  }
+
+  :root[data-theme="auto"] .post-entry:hover :is(h2, .entry-hint),
+  :root[data-theme="auto"] .post-entry:focus-within :is(h2, .entry-hint) {
+    color: #111111;
+  }
+
+  :root[data-theme="auto"] .post-entry:hover :is(.entry-content, .entry-content p, .entry-footer, .entry-footer span),
+  :root[data-theme="auto"] .post-entry:focus-within :is(.entry-content, .entry-content p, .entry-footer, .entry-footer span) {
+    color: #3a3a40;
+  }
+}
+
 .post-entry {
-  transition: border-color 0.2s ease;
+  border: none;
+}
+
+.post-entry,
+.post-entry :is(h2, .entry-hint, .entry-content, .entry-content p, .entry-footer, .entry-footer span) {
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .post-entry:hover,
 .post-entry:focus-within {
   transform: none;
-  border-color: var(--post-entry-hover-border);
+  border: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
