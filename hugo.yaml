@@ -68,18 +68,6 @@ params:
   label:
     text: "Richards' Workspace"
     iconHeight: 35
-    gradient:
-      enabled: true
-      colorsDark:
-        - "#a684ff"
-        - "#00bcff"
-        - "#0084d1"
-      colorsLight:
-        - "#00bcff"
-        - "#0084d1"
-        - "#00598a"
-      animationSpeed: 7
-      pauseOnHover: false
 
   profileMode:
     enabled: true
