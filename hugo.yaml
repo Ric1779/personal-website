@@ -19,6 +19,11 @@ minify:
   minifyOutput: true
 
 markup:
+  highlight:
+    noClasses: false
+    lineNos: true
+    lineNumbersInTable: true
+    tabWidth: 4
   goldmark:
     extensions:
       passthrough:
@@ -91,10 +96,12 @@ params:
       loop: false
       cursorCharacter: "_"
       cursorBlinkDuration: 0.5
-    
-    subtitle: "A curious 🌱 earthling trying to understand the world by moving between 
-    different levels of abstraction. In this chronicle, I share my expedition of learning 
-    in the domains of deep learning, and computer vision."
+
+    subtitle: >-
+      A curious 🌱 earthling trying to understand the world by moving between 
+      different levels of abstraction. In this chronicle, I share my learning 
+      journey across the fields of computing, electronics, mathematics, DL, 
+      computer vision, robotics, and CGI.
     subtitleFontSize: "1.125rem"
     subtitleFontWeight: "400"
 

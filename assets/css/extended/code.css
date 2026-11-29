@@ -1,0 +1,271 @@
+/*
+ * Code blocks styled after the shaders.com snippet panel:
+ * dark surface, JetBrains Mono, and a soft token palette.
+ */
+:root,
+:root[data-theme="dark"] {
+  --code-block-bg: #1f1f20;
+  --code-fg: #e5e7eb;
+  --code-keyword: #c084fc;
+  --code-string: #74d193;
+  --code-accent: #67e8f9;
+  --code-type: #fdba74;
+  --code-attr: #9ca6c6;
+  --code-comment: #6b7280;
+  --code-lineno: #545b70;
+  --code-border: #202129;
+  --code-font: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+    monospace;
+  --code-scrollbar-track: #121214;
+  --code-scrollbar-thumb: #2a2a30;
+  --code-scrollbar-arrow: #4a4a52;
+  --code-scroll-arrow-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M5.2 1.2 2.4 4l2.8 2.8' fill='none' stroke='%234a4a52' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --code-scroll-arrow-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M2.8 1.2 5.6 4 2.8 6.8' fill='none' stroke='%234a4a52' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.post-content .highlight,
+.md-content .highlight,
+.md-content .highlight:not(table),
+.post-content pre:not(.chroma),
+.md-content pre:not(.chroma) {
+  background: var(--code-block-bg) !important;
+  border: 1px solid var(--code-border);
+  border-radius: 10px;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+}
+
+.post-content .highlight pre,
+.md-content .highlight pre,
+.post-content .highlight pre code,
+.md-content .highlight pre code,
+.post-content pre code,
+.md-content pre code {
+  margin: 0;
+  background: transparent !important;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--code-fg);
+  font-family: var(--code-font);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.55;
+  tab-size: 4;
+  word-break: normal;
+  overflow-wrap: normal;
+  white-space: pre;
+}
+
+.md-content .highlight pre code,
+.post-content .highlight pre code {
+  display: block;
+  padding: 0.9rem 0 1rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: auto;
+  scrollbar-color: var(--code-scrollbar-thumb) var(--code-scrollbar-track);
+  color-scheme: dark;
+}
+
+.md-content .highlight pre code::-webkit-scrollbar,
+.post-content .highlight pre code::-webkit-scrollbar,
+.md-content .highlight::-webkit-scrollbar,
+.post-content .highlight::-webkit-scrollbar {
+  height: 17px;
+  width: 17px;
+  background: var(--code-scrollbar-track);
+}
+
+.md-content .highlight pre code::-webkit-scrollbar-track,
+.post-content .highlight pre code::-webkit-scrollbar-track,
+.md-content .highlight::-webkit-scrollbar-track,
+.post-content .highlight::-webkit-scrollbar-track {
+  background: var(--code-scrollbar-track);
+}
+
+.md-content .highlight pre code::-webkit-scrollbar-thumb,
+.post-content .highlight pre code::-webkit-scrollbar-thumb,
+.md-content .highlight::-webkit-scrollbar-thumb,
+.post-content .highlight::-webkit-scrollbar-thumb {
+  background: var(--code-scrollbar-thumb);
+  border: 0;
+  border-radius: 0;
+}
+
+.md-content .highlight pre code::-webkit-scrollbar-button,
+.post-content .highlight pre code::-webkit-scrollbar-button,
+.md-content .highlight::-webkit-scrollbar-button,
+.post-content .highlight::-webkit-scrollbar-button {
+  display: block;
+  width: 17px;
+  height: 17px;
+  background-color: var(--code-scrollbar-track);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 10px 10px;
+}
+
+.md-content .highlight pre code::-webkit-scrollbar-button:horizontal:decrement,
+.post-content .highlight pre code::-webkit-scrollbar-button:horizontal:decrement,
+.md-content .highlight::-webkit-scrollbar-button:horizontal:decrement,
+.post-content .highlight::-webkit-scrollbar-button:horizontal:decrement {
+  background-image: var(--code-scroll-arrow-left);
+}
+
+.md-content .highlight pre code::-webkit-scrollbar-button:horizontal:increment,
+.post-content .highlight pre code::-webkit-scrollbar-button:horizontal:increment,
+.md-content .highlight::-webkit-scrollbar-button:horizontal:increment,
+.post-content .highlight::-webkit-scrollbar-button:horizontal:increment {
+  background-image: var(--code-scroll-arrow-right);
+}
+
+.chroma {
+  color: var(--code-fg);
+  background-color: transparent !important;
+}
+
+.chroma .k,
+.chroma .kc,
+.chroma .kd,
+.chroma .kn,
+.chroma .kp,
+.chroma .kr,
+.chroma .kt {
+  color: var(--code-keyword);
+  font-weight: 400;
+}
+
+.chroma .s,
+.chroma .sa,
+.chroma .sb,
+.chroma .sc,
+.chroma .dl,
+.chroma .sd,
+.chroma .s2,
+.chroma .se,
+.chroma .sh,
+.chroma .si,
+.chroma .sx,
+.chroma .sr,
+.chroma .s1,
+.chroma .ss {
+  color: var(--code-string);
+  font-weight: 400;
+}
+
+.chroma .m,
+.chroma .mb,
+.chroma .mf,
+.chroma .mh,
+.chroma .mi,
+.chroma .il,
+.chroma .mo,
+.chroma .nb,
+.chroma .bp,
+.chroma .nf,
+.chroma .fm {
+  color: var(--code-accent);
+  font-weight: 400;
+}
+
+.chroma .nc,
+.chroma .no,
+.chroma .ne,
+.chroma .nt {
+  color: var(--code-type);
+  font-weight: 400;
+}
+
+.chroma .na,
+.chroma .py,
+.chroma .nn,
+.chroma .nv,
+.chroma .vc,
+.chroma .vg,
+.chroma .vi,
+.chroma .vm {
+  color: var(--code-attr);
+  font-weight: 400;
+}
+
+.chroma .c,
+.chroma .ch,
+.chroma .cm,
+.chroma .c1,
+.chroma .cs,
+.chroma .cp,
+.chroma .cpf {
+  color: var(--code-comment);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.chroma .o,
+.chroma .ow,
+.chroma .p,
+.chroma .n {
+  color: var(--code-fg);
+  font-weight: 400;
+}
+
+.chroma .ln,
+.chroma .lnt {
+  color: var(--code-lineno);
+  font-style: normal;
+  user-select: none;
+}
+
+.highlight pre.chroma .line .cl,
+.chroma .ln {
+  padding: 0 1.15rem;
+}
+
+.chroma .lnt {
+  padding: 0 0.85rem 0 1.15rem;
+}
+
+.md-content .highlight table,
+.post-content .highlight table {
+  width: 100%;
+  table-layout: fixed;
+  border-radius: 0;
+  background: transparent;
+}
+
+.md-content .highlight td,
+.post-content .highlight td {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.md-content .highlight td:first-child,
+.post-content .highlight td:first-child {
+  width: 3.25rem;
+}
+
+.md-content .highlight td:last-child,
+.post-content .highlight td:last-child {
+  width: 100%;
+  max-width: 0;
+}
+
+.md-content .highlight td:last-child pre,
+.post-content .highlight td:last-child pre,
+.md-content .highlight td:last-child pre code,
+.post-content .highlight td:last-child pre code {
+  width: 100%;
+  max-width: 100%;
+}
+
+.highlight .copy-code {
+  top: 8px;
+  right: 8px;
+  color: var(--code-attr);
+  background: #1f1f20;
+  border: 1px solid #2c2e38;
+  border-radius: 6px;
+  padding: 0 0.4rem;
+  font-family: var(--code-font);
+  font-size: 11px;
+}

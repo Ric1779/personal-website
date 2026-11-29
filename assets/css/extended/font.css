@@ -1,0 +1,13 @@
+/* Match the primary UI font used by reactbits.dev */
+:root {
+  --site-font-family: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--site-font-family);
+}

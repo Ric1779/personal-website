@@ -197,9 +197,9 @@ body:has(.site-dock) .main:not(:has(.profile)) {
   padding-bottom: var(--site-dock-inset);
 }
 
-/* Icon dock (macOS-style) — outline-only, matches page background */
+/* Icon dock (macOS-style). Light theme page background is --code-bg. */
 .profile-dock {
-  --dock-bg: var(--theme);
+  --dock-bg: var(--code-bg);
   --dock-outline: color-mix(in srgb, var(--primary) 22%, transparent);
   display: flex;
   justify-content: center;
@@ -222,7 +222,7 @@ body:has(.site-dock) .main:not(:has(.profile)) {
   justify-content: center;
   width: fit-content;
   height: calc(var(--dock-item-size, 50px) + 0.85rem);
-  gap: 1.25rem;
+  gap: 0.8rem;
   padding: 0.35rem 0.75rem 0.5rem;
   border-radius: 1.25rem;
   background: var(--dock-bg);
@@ -303,12 +303,14 @@ body:has(.site-dock) .main:not(:has(.profile)) {
 }
 
 :root[data-theme="dark"] .profile-dock {
+  --dock-bg: var(--theme);
   --dock-outline: color-mix(in srgb, var(--primary) 40%, transparent);
   --dock-outline-hover: color-mix(in srgb, var(--primary) 80%, transparent);
 }
 
 @media (prefers-color-scheme: dark) {
   :root[data-theme="auto"] .profile-dock {
+    --dock-bg: var(--theme);
     --dock-outline: color-mix(in srgb, var(--primary) 20%, transparent);
     --dock-outline-hover: color-mix(in srgb, var(--primary) 40%, transparent);
   }

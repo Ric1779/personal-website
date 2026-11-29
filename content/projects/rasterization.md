@@ -1,5 +1,5 @@
 ---
-title: "Rasterization Essentials in C++ ⛛"
+title: "Rasterization Essentials in C++"
 date: 2024-04-10T23:15:00+09:00
 slug: rasterization
 category: rasterization
