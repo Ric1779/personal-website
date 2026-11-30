@@ -24,6 +24,6 @@ At my core, I’m someone who simply wants to keep learning, about the world, ab
 
 # Technical Skills
 
-{{< gallery match="skills/*" previewType="blur" thumbnailHoverEffect="enlarge" lastRow="nojustify" sortOrder="randomize" rowHeight="90" margins="10" lastRow="nojustify" thumbnailResizeOptions="600x600 q100 Lanczos" showExif=true  embedPreview=true loadJQuery=true >}}
+{{< gallery match="skills/*" previewType="blur" thumbnailHoverEffect="none" lastRow="nojustify" sortOrder="randomize" rowHeight="90" margins="10" lastRow="nojustify" thumbnailResizeOptions="600x600 q100 Lanczos" showExif=true  embedPreview=true loadJQuery=true >}}
 
-# Domain Skills
+{{< domain-skills >}}

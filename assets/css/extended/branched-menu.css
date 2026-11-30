@@ -1,0 +1,336 @@
+/* Domain Skills — branched menu (text only, nested) */
+
+.domain-skills {
+  margin-block: 1.5rem 2rem;
+}
+
+.domain-skills .branched-menu {
+  margin-top: 0.75rem;
+}
+
+.domain-skills__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.branched-menu__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--secondary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 200ms ease,
+    background-color 200ms ease;
+}
+
+.branched-menu__toggle[hidden] {
+  display: none;
+}
+
+.branched-menu__toggle:focus-visible {
+  outline: 2px solid var(--tertiary);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .branched-menu__toggle:hover {
+    color: var(--primary);
+    background: var(--code-bg);
+  }
+}
+
+.branched-menu__toggle-icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.branched-menu__toggle[aria-expanded="true"]
+  .branched-menu__toggle-icon--expand,
+.branched-menu__toggle[aria-expanded="false"]
+  .branched-menu__toggle-icon--collapse {
+  display: none;
+}
+
+.branched-menu {
+  --bm-w: 420px;
+  --bm-ink: var(--primary);
+  --bm-accent: var(--primary);
+  --bm-line: var(--tertiary);
+  --bm-font: 1rem;
+  --bm-row: 36px;
+  --bm-indent: 40px;
+  --bm-trunk: 14px;
+  --bm-radius: 10px;
+  --bm-line-w: 2px;
+  --bm-pad: 6px;
+  --bm-draw: 70ms;
+  --bm-fold: 300ms;
+  --bm-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --bm-muted: var(--secondary);
+  --bm-elbow-top: calc(var(--bm-row) / 2 - var(--bm-radius));
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+  max-width: min(var(--bm-w), 100%);
+  padding-left: 14px;
+  color: var(--bm-ink);
+  font-family: inherit;
+  font-size: var(--bm-font);
+  line-height: 1.2;
+}
+
+.branched-menu::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 0;
+  left: 0;
+  width: var(--bm-line-w);
+  border-radius: 1px;
+  background: linear-gradient(
+    to bottom,
+    var(--bm-line) 0%,
+    var(--bm-line) 55%,
+    transparent 100%
+  );
+}
+
+.branched-menu__marker {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  z-index: 1;
+  width: var(--bm-line-w);
+  height: 16px;
+  border-radius: 1px;
+  background: var(--bm-accent);
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.branched-menu__marker[data-on] {
+  opacity: 1;
+}
+
+.branched-menu__section {
+  display: flex;
+  flex-direction: column;
+}
+
+.branched-menu__head {
+  display: block;
+  margin: 0;
+  padding: 9px 0;
+  border: 0;
+  background: none;
+  color: var(--bm-muted);
+  font: inherit;
+  font-size: calc(var(--bm-font) + 1px);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 200ms ease;
+}
+
+.branched-menu__section[data-open] > .branched-menu__head,
+.branched-menu__head[data-active] {
+  color: var(--bm-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .branched-menu__head:hover {
+    color: var(--bm-ink);
+  }
+}
+
+.branched-menu__body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--bm-fold) var(--bm-ease-out);
+}
+
+[data-open] > .branched-menu__body {
+  grid-template-rows: 1fr;
+}
+
+.branched-menu__fold {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.branched-menu__tree {
+  position: relative;
+  padding: var(--bm-pad) 0;
+  box-sizing: border-box;
+}
+
+.branched-menu__node .branched-menu__tree {
+  margin-left: var(--bm-indent);
+}
+
+.branched-menu__node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Connector pieces: stub (top → elbow), rail (elbow → next sibling), elbow (curve to label). */
+.branched-menu__stub,
+.branched-menu__rail,
+.branched-menu__elbow {
+  position: absolute;
+  left: var(--bm-trunk);
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+/* Every piece is drawn with borders so all segments snap to the same device-pixel width,
+   and stub/rail overlap by 1px so fractional offsets never leave a seam. */
+.branched-menu__stub,
+.branched-menu__rail {
+  width: var(--bm-line-w);
+}
+
+.branched-menu__stub {
+  top: 0;
+  height: calc(var(--bm-elbow-top) + 1px);
+}
+
+.branched-menu__node:first-child > .branched-menu__stub {
+  top: calc(-1 * var(--bm-pad));
+  height: calc(var(--bm-elbow-top) + var(--bm-pad) + 1px);
+}
+
+.branched-menu__rail {
+  top: var(--bm-elbow-top);
+  bottom: -1px;
+}
+
+.branched-menu__elbow {
+  top: var(--bm-elbow-top);
+  width: calc(var(--bm-indent) - 8px - var(--bm-trunk));
+  height: var(--bm-radius);
+}
+
+.branched-menu__stub::before,
+.branched-menu__stub::after,
+.branched-menu__rail::before,
+.branched-menu__rail::after,
+.branched-menu__elbow::before,
+.branched-menu__elbow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border-left: var(--bm-line-w) solid var(--bm-line);
+}
+
+.branched-menu__elbow::before,
+.branched-menu__elbow::after {
+  border-bottom: var(--bm-line-w) solid var(--bm-line);
+  border-bottom-left-radius: var(--bm-radius);
+}
+
+.branched-menu__stub::after,
+.branched-menu__rail::after,
+.branched-menu__elbow::after {
+  z-index: 1;
+  border-color: var(--bm-accent);
+  transition: clip-path var(--bm-draw) linear;
+}
+
+.branched-menu__stub::after,
+.branched-menu__rail::after {
+  clip-path: inset(0 0 100% 0);
+}
+
+.branched-menu__elbow::after {
+  clip-path: inset(0 100% 0 0);
+}
+
+/* Segments draw one after another: stub, then rail (pass) or elbow (end), then the next sibling. */
+.branched-menu__node[data-reach] > .branched-menu__stub::after {
+  clip-path: inset(0);
+  transition-delay: calc(var(--i) * 2 * var(--bm-draw));
+}
+
+.branched-menu__node[data-reach="pass"] > .branched-menu__rail::after,
+.branched-menu__node[data-reach="end"] > .branched-menu__elbow::after {
+  clip-path: inset(0);
+  transition-delay: calc((var(--i) * 2 + 1) * var(--bm-draw));
+}
+
+.branched-menu__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: var(--bm-row);
+  flex: none;
+  margin: 0;
+  padding: 0 0 0 var(--bm-indent);
+  border: 0;
+  background: none;
+  color: var(--bm-muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .branched-menu__item:hover {
+    color: var(--bm-ink);
+  }
+}
+
+.branched-menu__node[data-open] > .branched-menu__item--branch,
+.branched-menu__node[data-reach="end"] > .branched-menu__item--branch {
+  color: var(--bm-ink);
+}
+
+.branched-menu__item[data-active] {
+  color: var(--bm-accent);
+  font-weight: 500;
+}
+
+.branched-menu__label {
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .branched-menu__marker {
+    transition: opacity 150ms ease;
+  }
+
+  .branched-menu__body,
+  .branched-menu__elbow::after,
+  .branched-menu__stub::after,
+  .branched-menu__rail::after {
+    transition: none;
+  }
+}

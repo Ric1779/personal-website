@@ -1,0 +1,99 @@
+{{- /* Branched domain-skills menu (text only, React Bits–style). */ -}}
+<section class="domain-skills" id="domain-skills">
+  <h1>Domain Skills</h1>
+  <nav
+    class="branched-menu"
+    data-branched-menu
+    aria-label="Domain skills"
+  ></nav>
+  <script type="application/json" data-branched-menu-items>
+    [
+      {
+        "label": "Deep Learning",
+        "children": [
+          {
+            "value": "NN-architecture",
+            "label": "NN-architecture",
+            "children": [
+              { "value": "neural-networks", "label": "neural-networks" },
+              {
+                "value": "transformers",
+                "label": "transformers",
+                "children": [
+                  { "value": "attention", "label": "attention" },
+                  { "value": "encoder-decoder", "label": "encoder-decoder" },
+                  { "value": "tokenization", "label": "tokenization" }
+                ]
+              }
+            ]
+          },
+          { "value": "training-systems", "label": "training-systems" },
+          { "value": "inference-engine", "label": "inference-engine" }
+        ]
+      },
+      {
+        "label": "Computer Science",
+        "children": [
+          {
+            "value": "computer-architecture",
+            "label": "computer-architecture"
+          },
+          { "value": "data-structures", "label": "data-structures" },
+          { "value": "operating-systems", "label": "operating-systems" },
+          { "value": "information-theory", "label": "information-theory" },
+          { "value": "automata-theory", "label": "automata-theory" }
+        ]
+      },
+      {
+        "label": "Software-Engineering",
+        "children": [
+          {
+            "value": "web-dev",
+            "label": "web-dev",
+            "children": [
+              { "value": "frontend", "label": "frontend" },
+              { "value": "backend", "label": "backend" }
+            ]
+          },
+          { "value": "ai-agents", "label": "ai-agents" },
+          { "value": "system-design", "label": "system-design" },
+          { "value": "ci-cd", "label": "ci-cd" },
+          { "value": "devops", "label": "devops" }
+        ]
+      },
+      {
+        "label": "Electronics",
+        "children": [
+          { "value": "digital-circuits", "label": "digital-circuits" },
+          { "value": "embedded-systems", "label": "embedded-systems" },
+          { "value": "signal-processing", "label": "signal-processing" }
+        ]
+      },
+      {
+        "label": "Computer Vision",
+        "children": [
+          { "value": "image-processing", "label": "image-processing" },
+          { "value": "object-detection", "label": "object-detection" },
+          { "value": "depth-estimation", "label": "depth-estimation" },
+          { "value": "multiview-geometry", "label": "multiview-geometry" }
+        ]
+      },
+      {
+        "label": "Computer Graphics",
+        "children": [
+          { "value": "rasterization", "label": "rasterization" },
+          { "value": "ray-tracing", "label": "ray-tracing" },
+          { "value": "shaders", "label": "shaders" }
+        ]
+      },
+      {
+        "label": "Robotics",
+        "children": [
+          { "value": "kinematics", "label": "kinematics" },
+          { "value": "slam", "label": "slam" },
+          { "value": "control-systems", "label": "control-systems" }
+        ]
+      }
+    ]
+  </script>
+</section>

@@ -23,10 +23,7 @@
   const usePhraseList = Array.isArray(config.texts) && config.texts.length > 0;
   const words = usePhraseList
     ? config.texts.map(String)
-    : (content.dataset.words || "")
-        .trim()
-        .split(/\s+/)
-        .filter(Boolean);
+    : (content.dataset.words || "").trim().split(/\s+/).filter(Boolean);
 
   if (!words.length) return;
 

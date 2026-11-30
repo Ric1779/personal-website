@@ -71,13 +71,13 @@ params:
 
   profileMode:
     enabled: true
-    title: "WELCOME VÄLKOMMEN VANAKKAM NAMASKARAM NAMASTE WELCOME"
+    title: "WELCOME" # VÄLKOMMEN VANAKKAM NAMASKARAM NAMASTE WELCOME
     titleFontSize: "4rem"
     titleFontWeight: "400"
 
     typewriter:
       enabled: true
-      typingSpeed: 200
+      typingSpeed: 400
       pauseBetweenWords: 400
       pauseDuration: 1500
       deletingSpeed: 100
