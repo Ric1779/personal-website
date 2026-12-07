@@ -1,15 +1,18 @@
-/* List cards (blogs, projects, etc.) — background change on hover, no lift */
-:root[data-theme="dark"] .post-entry {
+/* List cards (blogs, projects, etc.) — background change on hover, no lift.
+   Domain-skill flowchart cards (.skill-node) share the same colours. */
+:root[data-theme="dark"] :is(.post-entry, .skill-node) {
   background: #1b1820;
 }
 
 :root[data-theme="dark"] .post-entry:hover,
-:root[data-theme="dark"] .post-entry:focus-within {
+:root[data-theme="dark"] .post-entry:focus-within,
+:root[data-theme="dark"] .skill-node:is(:hover, :focus-visible, [data-open], [data-active]) {
   background: #37353b;
 }
 
 :root[data-theme="dark"] .post-entry:hover :is(h2, .entry-hint),
-:root[data-theme="dark"] .post-entry:focus-within :is(h2, .entry-hint) {
+:root[data-theme="dark"] .post-entry:focus-within :is(h2, .entry-hint),
+:root[data-theme="dark"] .skill-node:is(:hover, :focus-visible, [data-open], [data-active]) {
   color: #ffffff;
 }
 
@@ -19,12 +22,14 @@
 }
 
 :root[data-theme="light"] .post-entry:hover,
-:root[data-theme="light"] .post-entry:focus-within {
+:root[data-theme="light"] .post-entry:focus-within,
+:root[data-theme="light"] .skill-node:is(:hover, :focus-visible, [data-open], [data-active]) {
   background: #e4e2e7;
 }
 
 :root[data-theme="light"] .post-entry:hover :is(h2, .entry-hint),
-:root[data-theme="light"] .post-entry:focus-within :is(h2, .entry-hint) {
+:root[data-theme="light"] .post-entry:focus-within :is(h2, .entry-hint),
+:root[data-theme="light"] .skill-node:is(:hover, :focus-visible, [data-open], [data-active]) {
   color: #111111;
 }
 
@@ -34,17 +39,19 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root[data-theme="auto"] .post-entry {
+  :root[data-theme="auto"] :is(.post-entry, .skill-node) {
     background: #1b1820;
   }
 
   :root[data-theme="auto"] .post-entry:hover,
-  :root[data-theme="auto"] .post-entry:focus-within {
+  :root[data-theme="auto"] .post-entry:focus-within,
+  :root[data-theme="auto"] .skill-node:is(:hover, :focus-visible, [data-open], [data-active]) {
     background: #37353b;
   }
 
   :root[data-theme="auto"] .post-entry:hover :is(h2, .entry-hint),
-  :root[data-theme="auto"] .post-entry:focus-within :is(h2, .entry-hint) {
+  :root[data-theme="auto"] .post-entry:focus-within :is(h2, .entry-hint),
+  :root[data-theme="auto"] .skill-node:is(:hover, :focus-visible, [data-open], [data-active]) {
     color: #ffffff;
   }
 
@@ -56,12 +63,14 @@
 
 @media (prefers-color-scheme: light) {
   :root[data-theme="auto"] .post-entry:hover,
-  :root[data-theme="auto"] .post-entry:focus-within {
+  :root[data-theme="auto"] .post-entry:focus-within,
+  :root[data-theme="auto"] .skill-node:is(:hover, :focus-visible, [data-open], [data-active]) {
     background: #e4e2e7;
   }
 
   :root[data-theme="auto"] .post-entry:hover :is(h2, .entry-hint),
-  :root[data-theme="auto"] .post-entry:focus-within :is(h2, .entry-hint) {
+  :root[data-theme="auto"] .post-entry:focus-within :is(h2, .entry-hint),
+  :root[data-theme="auto"] .skill-node:is(:hover, :focus-visible, [data-open], [data-active]) {
     color: #111111;
   }
 

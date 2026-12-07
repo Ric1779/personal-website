@@ -13,6 +13,9 @@
 {{- with resources.GetMatch "js/branched-menu.js" }}
 <script src="{{ (. | minify).Permalink }}" defer></script>
 {{- end }}
+{{- with resources.GetMatch "js/skill-flow.js" }}
+<script src="{{ (. | minify).Permalink }}" defer></script>
+{{- end }}
 <script>
   document.querySelectorAll("a[title], button[title]").forEach((el) => {
     if (!el.hasAttribute("aria-label")) {

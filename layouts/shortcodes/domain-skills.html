@@ -1,6 +1,12 @@
-{{- /* Branched domain-skills menu (text only, React Bits–style). */ -}}
+{{- /* Domain skills: card flowchart on desktop, branched menu on mobile. */ -}}
 <section class="domain-skills" id="domain-skills">
   <h1>Domain Skills</h1>
+  <div
+    class="skill-flow"
+    data-skill-flow
+    role="group"
+    aria-label="Domain skills"
+  ></div>
   <nav
     class="branched-menu"
     data-branched-menu
@@ -89,7 +95,8 @@
           { "value": "control-systems", "label": "control-systems" }
         ]
       },
-      { "label": "mathematics", "children": [] }
+      { "label": "mathematics", "children": [] },
+      { "label": "philosophy", "children": [] }
     ]
   </script>
 </section>

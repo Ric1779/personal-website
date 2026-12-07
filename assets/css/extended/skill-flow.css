@@ -1,0 +1,187 @@
+/* Domain Skills — card flowchart (desktop). Mobile keeps the branched menu. */
+
+.skill-flow {
+  --sf-draw: 220ms;
+  --sf-step: 240ms;
+  --sf-pop: 200ms;
+  --sf-leave: 160ms;
+  --sf-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --sf-line: var(--tertiary);
+
+  position: relative;
+  isolation: isolate;
+  margin-top: 1rem;
+}
+
+/* Stacking: dimmed cards (0) < arrows (1) < live cards (2), so arrows to a
+   deeper band visibly cross the off-path cards instead of hiding behind them. */
+.skill-flow__wires {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.skill-flow__top {
+  display: flex;
+  gap: 10px;
+}
+
+.skill-flow__stage {
+  position: relative;
+  height: 0;
+  transition: height 300ms var(--sf-ease-out);
+}
+
+.skill-node {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--entry);
+  color: var(--primary);
+  font: inherit;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.skill-node:focus-visible {
+  outline: 2px solid var(--tertiary);
+  outline-offset: 2px;
+}
+
+.skill-node--top {
+  flex: 1 1 auto;
+  padding: 14px 16px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.skill-node--child {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 8px 14px;
+  font-size: 15px;
+}
+
+.skill-node--child:not([aria-expanded]) {
+  cursor: default;
+}
+
+.skill-node[data-active] {
+  font-weight: 600;
+}
+
+.skill-node[data-dim] {
+  z-index: 0;
+  color: var(--secondary);
+}
+
+/* Arrow i draws, then card i pops in, then arrow i + 1 starts. */
+.skill-node[data-enter] {
+  animation: skill-flow-pop var(--sf-pop) var(--sf-ease-out) both;
+  animation-delay: calc(var(--i) * var(--sf-step) + var(--sf-draw));
+}
+
+.skill-flow__wire path {
+  fill: none;
+  stroke: var(--sf-line);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.skill-flow__wire {
+  transition: opacity 200ms ease;
+}
+
+.skill-flow__wire[data-dim] {
+  opacity: 0.2;
+}
+
+.skill-flow__wire[data-path] path {
+  stroke: var(--primary);
+}
+
+.skill-flow__wire-line {
+  stroke-dasharray: 1;
+  animation: skill-flow-draw var(--sf-draw) ease-out both;
+  animation-delay: calc(var(--i) * var(--sf-step));
+}
+
+.skill-flow__wire-head {
+  animation: skill-flow-fade 120ms ease-out both;
+  animation-delay: calc(var(--i) * var(--sf-step) + var(--sf-draw));
+}
+
+.skill-flow [data-leaving] {
+  animation: skill-flow-leave var(--sf-leave) ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes skill-flow-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes skill-flow-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes skill-flow-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes skill-flow-leave {
+  from {
+    opacity: var(--sf-from, 1);
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .skill-flow {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .domain-skills .branched-menu {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-flow__stage {
+    transition: none;
+  }
+
+  .skill-node[data-enter],
+  .skill-flow__wire-line,
+  .skill-flow__wire-head,
+  .skill-flow [data-leaving] {
+    animation: none;
+  }
+}
