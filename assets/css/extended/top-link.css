@@ -1,4 +1,6 @@
 .top-link {
+  background: #27272a;
+  color: #f5f5f5;
   transition:
     visibility 0.3s,
     opacity 0.3s cubic-bezier(0.4, 0, 1, 1),
@@ -11,12 +13,22 @@
   color: #18181b;
 }
 
+:root[data-theme="light"] .top-link {
+  background: #f4f4f5;
+  color: #3f3f46;
+}
+
 :root[data-theme="light"] .top-link[data-on="true"] {
   background: #18181b;
   color: #fafafa;
 }
 
 @media (prefers-color-scheme: light) {
+  :root[data-theme="auto"] .top-link {
+    background: #f4f4f5;
+    color: #3f3f46;
+  }
+
   :root[data-theme="auto"] .top-link[data-on="true"] {
     background: #18181b;
     color: #fafafa;
