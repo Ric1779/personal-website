@@ -1,4 +1,10 @@
-{{- /* Domain skills: card flowchart on desktop, branched menu on mobile. */ -}}
+{{- /* Domain skills: card flowchart on desktop, branched menu on mobile.
+Flowchart cards: "x"/"y" are px from the top-left of the area under the top row
+(750px wide). Remove both to fall back to automatic placement. "arrow": from/to
+are -1 (left edge) to 1 (right edge) of the parent/child card, "from": null
+spreads start points automatically; "bend" is the curve, or [start, end] for an
+asymmetric one ([0.1, 0.9] swings sideways first, then drops straight down). */
+-}}
 <section class="domain-skills" id="domain-skills">
   <h1>Domain Skills</h1>
   <div
@@ -14,85 +20,245 @@
   ></nav>
   <script type="application/json" data-branched-menu-items>
     [
+      { "label": "electronics", "children": [] },
+      {
+        "label": "robotics",
+        "children": [
+          {
+            "value": "slam",
+            "label": "slam",
+            "x": 145,
+            "y": 46,
+            "arrow": { "from": null, "to": 0, "bend": 0.5 }
+          },
+          {
+            "value": "control-systems",
+            "label": "control-systems",
+            "x": 353,
+            "y": 48,
+            "arrow": { "from": null, "to": 0, "bend": 0.5 }
+          }
+        ]
+      },
       {
         "label": "computer-science",
         "children": [
           {
-            "label": "ai",
+            "label": "AI",
+            "x": 402,
+            "y": 64,
+            "arrow": { "from": 0.2, "to": 0, "bend": 0.5 },
             "children": [
               {
                 "value": "deep-learning",
                 "label": "deep-learning",
+                "x": 146,
+                "y": 250,
+                "arrow": { "from": -0.6, "to": 0, "bend": 0.5 },
                 "children": [
-                  { "value": "llm", "label": "llm" },
-                  { "value": "image-generation", "label": "image-generation" },
-                  { "value": "inference-engine", "label": "inference-engine" },
-                  { "value": "nn-architecture", "label": "nn-architecture" },
-                  { "value": "computer-vision", "label": "computer-vision" }
+                  {
+                    "value": "llm",
+                    "label": "llm",
+                    "x": 252,
+                    "y": 360,
+                    "arrow": { "from": 0, "to": 0, "bend": 0.5 }
+                  },
+                  {
+                    "value": "image-generation",
+                    "label": "image-generation",
+                    "x": 0,
+                    "y": 360,
+                    "arrow": { "from": -0.6, "to": 0, "bend": 0.5 }
+                  },
+                  {
+                    "value": "inference-engine",
+                    "label": "inference-engine",
+                    "x": 368,
+                    "y": 360,
+                    "arrow": { "from": 0.6, "to": 0, "bend": 0.5 }
+                  },
+                  {
+                    "value": "nn-architecture",
+                    "label": "nn-architecture",
+                    "x": 100,
+                    "y": 432,
+                    "arrow": { "from": -0.2, "to": 0.42, "bend": [0.1, 0.9] }
+                  },
+                  {
+                    "value": "computer-vision",
+                    "label": "computer-vision",
+                    "x": 288,
+                    "y": 432,
+                    "arrow": { "from": 0.2, "to": -0.44, "bend": [0.1, 0.9] }
+                  }
                 ]
               },
-              { "value": "ai-agents", "label": "ai-agents" },
+              {
+                "value": "ai-agents",
+                "label": "ai-agents",
+                "x": 351,
+                "y": 250,
+                "arrow": { "from": 0, "to": 0, "bend": 0.5 }
+              },
               {
                 "value": "machine-learning",
                 "label": "machine-learning",
+                "x": 513,
+                "y": 250,
+                "arrow": { "from": 0.6, "to": 0, "bend": 0.5 },
                 "children": [
                   {
                     "value": "reinforcement-learning",
-                    "label": "reinforcement-learning"
+                    "label": "reinforcement-learning",
+                    "x": 487,
+                    "y": 360,
+                    "arrow": { "from": 0, "to": 0, "bend": 0.5 }
                   }
                 ]
               }
             ]
           },
           {
-            "label": "computer-architecture",
+            "label": "architecture",
+            "x": 92,
+            "y": 64,
+            "arrow": { "from": -0.6, "to": 0, "bend": 0.5 },
             "children": [
-              { "value": "cpu-architecture", "label": "cpu-architecture" },
-              { "value": "gpu-architecture", "label": "gpu-architecture" }
+              {
+                "value": "cpu",
+                "label": "cpu",
+                "x": 0,
+                "y": 250,
+                "arrow": { "from": -0.6, "to": 0, "bend": 0.5 }
+              },
+              {
+                "value": "gpu",
+                "label": "gpu",
+                "x": 247,
+                "y": 250,
+                "arrow": { "from": 0.6, "to": 0, "bend": 0.5 }
+              }
             ]
           },
           {
             "label": "webdev",
+            "x": 313,
+            "y": 136,
+            "arrow": { "from": 0, "to": 0.21, "bend": [0.1, 0.9] },
             "children": [
               {
                 "value": "frontend",
                 "label": "frontend",
-                "children": [{ "value": "reactjs", "label": "reactjs" }]
+                "x": 223,
+                "y": 250,
+                "arrow": { "from": -0.6, "to": 0, "bend": 0.5 },
+                "children": [
+                  {
+                    "value": "reactjs",
+                    "label": "reactjs",
+                    "x": 232,
+                    "y": 360,
+                    "arrow": { "from": 0, "to": 0, "bend": 0.5 }
+                  }
+                ]
               },
               {
                 "value": "backend",
                 "label": "backend",
-                "children": [{ "value": "FastAPI", "label": "FastAPI" }]
+                "x": 396,
+                "y": 250,
+                "arrow": { "from": 0.6, "to": 0, "bend": 0.5 },
+                "children": [
+                  {
+                    "value": "FastAPI",
+                    "label": "FastAPI",
+                    "x": 401,
+                    "y": 360,
+                    "arrow": { "from": 0, "to": 0, "bend": 0.5 }
+                  }
+                ]
               }
             ]
           },
-          { "label": "operating-systems", "children": [] },
-          { "label": "computer-networks", "children": [] },
           {
-            "label": "programming-languages",
+            "label": "OS",
+            "x": 291,
+            "y": 64,
+            "arrow": { "from": -0.2, "to": 0, "bend": 0.5 },
+            "children": []
+          },
+          {
+            "label": "networking",
+            "x": 0,
+            "y": 136,
+            "arrow": { "from": -0.8, "to": -0.45, "bend": [0.1, 0.9] },
+            "children": []
+          },
+          {
+            "label": "languages",
+            "x": 627,
+            "y": 136,
+            "arrow": { "from": 0.8, "to": 0.4, "bend": [0.1, 0.9] },
             "children": [
-              { "value": "Python", "label": "Python" },
-              { "value": "C++", "label": "C++" },
-              { "value": "javascript", "label": "javascript" },
-              { "value": "html / css", "label": "html / css" }
+              {
+                "value": "Python",
+                "label": "Python",
+                "x": 212,
+                "y": 250,
+                "arrow": { "from": -0.6, "to": 0, "bend": 0.5 }
+              },
+              {
+                "value": "C++",
+                "label": "C++",
+                "x": 355,
+                "y": 250,
+                "arrow": { "from": -0.2, "to": 0, "bend": 0.5 }
+              },
+              {
+                "value": "javascript",
+                "label": "javascript",
+                "x": 464,
+                "y": 250,
+                "arrow": { "from": 0.2, "to": 0, "bend": 0.5 }
+              },
+              {
+                "value": "html / css",
+                "label": "html / css",
+                "x": 631,
+                "y": 250,
+                "arrow": { "from": 0.6, "to": 0, "bend": 0.5 }
+              }
             ]
           },
-          { "label": "cryptography", "children": [] },
-          { "label": "software-design", "children": [] },
           {
-            "label": "parallelism-and-concurrency",
+            "label": "cryptography",
+            "x": 503,
+            "y": 64,
+            "arrow": { "from": 0.6, "to": 0, "bend": 0.5 },
+            "children": []
+          },
+          {
+            "label": "software-design",
+            "x": 430,
+            "y": 136,
+            "arrow": { "from": 0.4, "to": -0.51, "bend": [0.1, 0.9] },
+            "children": []
+          },
+          {
+            "label": "concurrency",
+            "x": 151,
+            "y": 136,
+            "arrow": { "from": -0.4, "to": 0.53, "bend": [0.1, 0.9] },
             "children": [
-              { "value": "gpu-programming", "label": "gpu-programming" }
+              {
+                "value": "gpu-programming",
+                "label": "gpu-programming",
+                "x": 126,
+                "y": 250,
+                "arrow": { "from": 0, "to": 0, "bend": 0.5 }
+              }
             ]
           }
-        ]
-      },
-      { "label": "electronics", "children": [] },
-      {
-        "label": "robotics",
-        "children": [
-          { "value": "slam", "label": "slam" },
-          { "value": "control-systems", "label": "control-systems" }
         ]
       },
       { "label": "mathematics", "children": [] },

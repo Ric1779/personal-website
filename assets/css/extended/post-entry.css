@@ -1,81 +1,88 @@
-/* List cards (blogs, projects, etc.) — background change on hover, no lift.
-   Domain-skill flowchart cards (.skill-node) share the same colours. */
-:root[data-theme="dark"] :is(.post-entry, .skill-node) {
+/* List cards (blogs, projects, etc.) — background change on hover, no lift */
+:root[data-theme="dark"] .post-entry {
   background: #1b1820;
 }
 
 :root[data-theme="dark"] .post-entry:hover,
-:root[data-theme="dark"] .post-entry:focus-within,
-:root[data-theme="dark"] .skill-node:is(:hover, :focus-visible, [data-open], [data-active]) {
+:root[data-theme="dark"] .post-entry:focus-within {
   background: #37353b;
 }
 
 :root[data-theme="dark"] .post-entry:hover :is(h2, .entry-hint),
-:root[data-theme="dark"] .post-entry:focus-within :is(h2, .entry-hint),
-:root[data-theme="dark"] .skill-node:is(:hover, :focus-visible, [data-open], [data-active]) {
+:root[data-theme="dark"] .post-entry:focus-within :is(h2, .entry-hint) {
   color: #ffffff;
 }
 
-:root[data-theme="dark"] .post-entry:hover :is(.entry-content, .entry-content p, .entry-footer, .entry-footer span),
-:root[data-theme="dark"] .post-entry:focus-within :is(.entry-content, .entry-content p, .entry-footer, .entry-footer span) {
+:root[data-theme="dark"]
+  .post-entry:hover
+  :is(.entry-content, .entry-content p, .entry-footer, .entry-footer span),
+:root[data-theme="dark"]
+  .post-entry:focus-within
+  :is(.entry-content, .entry-content p, .entry-footer, .entry-footer span) {
   color: #e4e4e7;
 }
 
 :root[data-theme="light"] .post-entry:hover,
-:root[data-theme="light"] .post-entry:focus-within,
-:root[data-theme="light"] .skill-node:is(:hover, :focus-visible, [data-open], [data-active]) {
+:root[data-theme="light"] .post-entry:focus-within {
   background: #e4e2e7;
 }
 
 :root[data-theme="light"] .post-entry:hover :is(h2, .entry-hint),
-:root[data-theme="light"] .post-entry:focus-within :is(h2, .entry-hint),
-:root[data-theme="light"] .skill-node:is(:hover, :focus-visible, [data-open], [data-active]) {
+:root[data-theme="light"] .post-entry:focus-within :is(h2, .entry-hint) {
   color: #111111;
 }
 
-:root[data-theme="light"] .post-entry:hover :is(.entry-content, .entry-content p, .entry-footer, .entry-footer span),
-:root[data-theme="light"] .post-entry:focus-within :is(.entry-content, .entry-content p, .entry-footer, .entry-footer span) {
+:root[data-theme="light"]
+  .post-entry:hover
+  :is(.entry-content, .entry-content p, .entry-footer, .entry-footer span),
+:root[data-theme="light"]
+  .post-entry:focus-within
+  :is(.entry-content, .entry-content p, .entry-footer, .entry-footer span) {
   color: #3a3a40;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root[data-theme="auto"] :is(.post-entry, .skill-node) {
+  :root[data-theme="auto"] .post-entry {
     background: #1b1820;
   }
 
   :root[data-theme="auto"] .post-entry:hover,
-  :root[data-theme="auto"] .post-entry:focus-within,
-  :root[data-theme="auto"] .skill-node:is(:hover, :focus-visible, [data-open], [data-active]) {
+  :root[data-theme="auto"] .post-entry:focus-within {
     background: #37353b;
   }
 
   :root[data-theme="auto"] .post-entry:hover :is(h2, .entry-hint),
-  :root[data-theme="auto"] .post-entry:focus-within :is(h2, .entry-hint),
-  :root[data-theme="auto"] .skill-node:is(:hover, :focus-visible, [data-open], [data-active]) {
+  :root[data-theme="auto"] .post-entry:focus-within :is(h2, .entry-hint) {
     color: #ffffff;
   }
 
-  :root[data-theme="auto"] .post-entry:hover :is(.entry-content, .entry-content p, .entry-footer, .entry-footer span),
-  :root[data-theme="auto"] .post-entry:focus-within :is(.entry-content, .entry-content p, .entry-footer, .entry-footer span) {
+  :root[data-theme="auto"]
+    .post-entry:hover
+    :is(.entry-content, .entry-content p, .entry-footer, .entry-footer span),
+  :root[data-theme="auto"]
+    .post-entry:focus-within
+    :is(.entry-content, .entry-content p, .entry-footer, .entry-footer span) {
     color: #e4e4e7;
   }
 }
 
 @media (prefers-color-scheme: light) {
   :root[data-theme="auto"] .post-entry:hover,
-  :root[data-theme="auto"] .post-entry:focus-within,
-  :root[data-theme="auto"] .skill-node:is(:hover, :focus-visible, [data-open], [data-active]) {
+  :root[data-theme="auto"] .post-entry:focus-within {
     background: #e4e2e7;
   }
 
   :root[data-theme="auto"] .post-entry:hover :is(h2, .entry-hint),
-  :root[data-theme="auto"] .post-entry:focus-within :is(h2, .entry-hint),
-  :root[data-theme="auto"] .skill-node:is(:hover, :focus-visible, [data-open], [data-active]) {
+  :root[data-theme="auto"] .post-entry:focus-within :is(h2, .entry-hint) {
     color: #111111;
   }
 
-  :root[data-theme="auto"] .post-entry:hover :is(.entry-content, .entry-content p, .entry-footer, .entry-footer span),
-  :root[data-theme="auto"] .post-entry:focus-within :is(.entry-content, .entry-content p, .entry-footer, .entry-footer span) {
+  :root[data-theme="auto"]
+    .post-entry:hover
+    :is(.entry-content, .entry-content p, .entry-footer, .entry-footer span),
+  :root[data-theme="auto"]
+    .post-entry:focus-within
+    :is(.entry-content, .entry-content p, .entry-footer, .entry-footer span) {
     color: #3a3a40;
   }
 }
@@ -85,8 +92,18 @@
 }
 
 .post-entry,
-.post-entry :is(h2, .entry-hint, .entry-content, .entry-content p, .entry-footer, .entry-footer span) {
-  transition: background-color 0.2s ease, color 0.2s ease;
+.post-entry
+  :is(
+    h2,
+    .entry-hint,
+    .entry-content,
+    .entry-content p,
+    .entry-footer,
+    .entry-footer span
+  ) {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .post-entry:hover,

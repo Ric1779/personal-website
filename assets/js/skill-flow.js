@@ -1,6 +1,6 @@
 (function () {
   const SVG_NS = "http://www.w3.org/2000/svg";
-  const TOP_GAP = 56;
+  const TOP_GAP = 36;
   const BAND_GAP = 64;
   const ROW_GAP = 40;
   const CELL_MIN = 200;
@@ -183,6 +183,7 @@
       const cols = Math.max(2, Math.floor(W / CELL_MIN));
       const cellW = W / cols;
       let y = bands.length ? TOP_GAP : 0;
+      let bottom = 0;
 
       bands.forEach((band, b) => {
         if (b) y += BAND_GAP;
@@ -199,9 +200,22 @@
 
           row.forEach((node, j) => {
             const { offsetWidth: w, offsetHeight: h } = node.button;
-            const cx = start + (j + 0.5) * cellW + node.jitter.x * cellW * JITTER_X;
+            const maxLeft = Math.max(0, W - w);
+            const { x: ax, y: ay } = node.item;
+
+            // Absolute "x"/"y" (px from the top-left of the area under the
+            // top row) take the card out of the flow, so no other card moves.
+            if (ax != null && ay != null) {
+              node.button.style.left = `${clamp(Number(ax), 0, maxLeft)}px`;
+              node.button.style.top = `${Number(ay)}px`;
+              bottom = Math.max(bottom, Number(ay) + h);
+              return;
+            }
+
+            const cx =
+              start + (j + 0.5) * cellW + node.jitter.x * cellW * JITTER_X;
             const dy = node.jitter.y * JITTER_Y;
-            node.button.style.left = `${clamp(cx - w / 2, 0, Math.max(0, W - w))}px`;
+            node.button.style.left = `${clamp(cx - w / 2, 0, maxLeft)}px`;
             node.button.style.top = `${y + dy}px`;
             rowH = Math.max(rowH, dy + h);
           });
@@ -209,7 +223,7 @@
         }
       });
 
-      stage.style.height = `${y}px`;
+      stage.style.height = `${Math.max(y, bottom)}px`;
       drawWires();
     }
 
@@ -220,15 +234,25 @@
         const y1 = p.y + p.h;
 
         band.nodes.forEach((node, i) => {
+          // Optional per-node "arrow": { from, to, bend } in the shortcode JSON.
+          // from/to: -1 (left edge) to 1 (right edge) of the parent/child card.
+          const arrow = node.item.arrow || {};
           const c = boxOf(node.button);
-          const x2 = c.x + c.w / 2;
+          const x2 =
+            c.x + c.w / 2 + clamp(Number(arrow.to) || 0, -1, 1) * (c.w / 2);
           const y2 = c.y - ARROW_GAP;
-          const x1 = pcx + clamp((x2 - pcx) * 0.2, -p.w * 0.3, p.w * 0.3);
-          const k = Math.max(24, (y2 - y1) * 0.5);
+          const x1 =
+            arrow.from != null
+              ? pcx + clamp(Number(arrow.from), -1, 1) * (p.w / 2)
+              : pcx + clamp((x2 - pcx) * 0.2, -p.w * 0.3, p.w * 0.3);
+          // bend: one number, or [start, end] for an asymmetric curve.
+          const bend = [].concat(arrow.bend ?? 0.5).map(Number);
+          const k1 = Math.max(24, (y2 - y1) * bend[0]);
+          const k2 = Math.max(24, (y2 - y1) * (bend[1] ?? bend[0]));
           const { line, head } = band.wires[i];
           line.setAttribute(
             "d",
-            `M${x1} ${y1} C${x1} ${y1 + k} ${x2} ${y2 - k} ${x2} ${y2}`,
+            `M${x1} ${y1} C${x1} ${y1 + k1} ${x2} ${y2 - k2} ${x2} ${y2}`,
           );
           head.setAttribute(
             "d",

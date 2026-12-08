@@ -6,3 +6,14 @@
   href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap"
   rel="stylesheet"
 />
+{{- /* Gallery libraries load here rather than in the shortcode: a
+  .Page.Scratch "load once" flag survives hugo server rebuilds, which dropped
+  these tags from every rebuilt page. */}}
+{{- if .HasShortcode "gallery" }}
+<script src="{{ "shortcode-gallery/jquery-3.7.1.min.js" | relURL }}"></script>
+<script src="{{ "shortcode-gallery/lazy/jquery.lazy.min.js" | relURL }}"></script>
+<script src="{{ "shortcode-gallery/swipebox/js/jquery.swipebox.min.js" | relURL }}"></script>
+<link rel="stylesheet" href="{{ "shortcode-gallery/swipebox/css/swipebox.min.css" | relURL }}" />
+<script src="{{ "shortcode-gallery/justified_gallery/jquery.justifiedGallery.min.js" | relURL }}"></script>
+<link rel="stylesheet" href="{{ "shortcode-gallery/justified_gallery/justifiedGallery.min.css" | relURL }}" />
+{{- end }}

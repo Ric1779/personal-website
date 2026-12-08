@@ -1,6 +1,7 @@
 :root {
   --main-width: 750px;
   --footer-height: 0px;
+  --nav-width: 750px;
 }
 
 :root[data-theme="dark"] {
