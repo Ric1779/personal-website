@@ -4,7 +4,9 @@
   --sf-draw: 220ms;
   --sf-step: 240ms;
   --sf-pop: 200ms;
-  --sf-leave: 160ms;
+  --sf-back-step: 110ms;
+  --sf-back-pop: 120ms;
+  --sf-back-draw: 140ms;
   --sf-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --sf-line: var(--tertiary);
   /* Card colours match the navbar icon chips (.jelly-radio__chip). */
@@ -12,6 +14,9 @@
   --sf-card-ink: #f5f5f5;
   --sf-card-hi: #3f3f46;
   --sf-card-hi-ink: #ffffff;
+  /* Hover colours match the back-to-top button (.top-link[data-on]). */
+  --sf-card-on: #f5f5f5;
+  --sf-card-on-ink: #18181b;
 
   position: relative;
   isolation: isolate;
@@ -23,6 +28,8 @@
   --sf-card-ink: #3f3f46;
   --sf-card-hi: #e4e4e7;
   --sf-card-hi-ink: #111111;
+  --sf-card-on: #18181b;
+  --sf-card-on-ink: #fafafa;
 }
 
 @media (prefers-color-scheme: light) {
@@ -31,6 +38,8 @@
     --sf-card-ink: #3f3f46;
     --sf-card-hi: #e4e4e7;
     --sf-card-hi-ink: #111111;
+    --sf-card-on: #18181b;
+    --sf-card-on-ink: #fafafa;
   }
 }
 
@@ -66,6 +75,8 @@
   background: var(--sf-card);
   color: var(--sf-card-ink);
   font: inherit;
+  font-size: 20px;
+  font-weight: 200;
   line-height: 1.2;
   white-space: nowrap;
   cursor: pointer;
@@ -75,9 +86,14 @@
     color 0.2s ease;
 }
 
-.skill-node:is(:hover, :focus-visible, [data-open], [data-active]) {
+.skill-node:is([data-open], [data-active]) {
   background: var(--sf-card-hi);
   color: var(--sf-card-hi-ink);
+}
+
+.skill-node[data-on] {
+  background: var(--sf-card-on);
+  color: var(--sf-card-on-ink);
 }
 
 .skill-node:focus-visible {
@@ -88,8 +104,6 @@
 .skill-node--top {
   flex: 1 1 auto;
   padding: 14px 16px;
-  font-size: 20px;
-  font-weight: 200;
   text-align: center;
 }
 
@@ -98,15 +112,10 @@
   top: 0;
   left: 0;
   padding: 8px 14px;
-  font-size: 20px;
 }
 
 .skill-node--child:not([aria-expanded]) {
   cursor: default;
-}
-
-.skill-node[data-active] {
-  font-weight: 200;
 }
 
 .skill-node[data-dim] {
@@ -115,6 +124,11 @@
 
 .skill-node[data-dim]:not(:hover, :focus-visible) {
   color: var(--secondary);
+}
+
+/* Swelling card (hover jelly) sits above its neighbours and the arrows. */
+.skill-node[data-on] {
+  z-index: 3;
 }
 
 /* Arrow i draws, then card i pops in, then arrow i + 1 starts. */
@@ -154,9 +168,22 @@
   animation-delay: calc(var(--i) * var(--sf-step) + var(--sf-draw));
 }
 
-.skill-flow [data-leaving] {
-  animation: skill-flow-leave var(--sf-leave) ease-out forwards;
+/* Collapse is the entrance in reverse: card i pops out, then arrow i
+   retracts, while card i - 1 starts popping out. --r counts from the last card. */
+.skill-node[data-retract] {
+  animation: skill-flow-unpop var(--sf-back-pop) ease-in both;
+  animation-delay: calc(var(--r) * var(--sf-back-step));
   pointer-events: none;
+}
+
+.skill-flow__wire[data-retract] .skill-flow__wire-head {
+  animation: skill-flow-unfade 80ms ease-in both;
+  animation-delay: calc(var(--r) * var(--sf-back-step) + var(--sf-back-pop));
+}
+
+.skill-flow__wire[data-retract] .skill-flow__wire-line {
+  animation: skill-flow-undraw var(--sf-back-draw) ease-in both;
+  animation-delay: calc(var(--r) * var(--sf-back-step) + var(--sf-back-pop));
 }
 
 @keyframes skill-flow-draw {
@@ -181,10 +208,23 @@
   }
 }
 
-@keyframes skill-flow-leave {
-  from {
-    opacity: var(--sf-from, 1);
+@keyframes skill-flow-unpop {
+  to {
+    opacity: 0;
+    transform: scale(0.9);
   }
+}
+
+@keyframes skill-flow-undraw {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes skill-flow-unfade {
   to {
     opacity: 0;
   }
@@ -210,7 +250,9 @@
   .skill-node[data-enter],
   .skill-flow__wire-line,
   .skill-flow__wire-head,
-  .skill-flow [data-leaving] {
+  .skill-node[data-retract],
+  .skill-flow__wire[data-retract] .skill-flow__wire-line,
+  .skill-flow__wire[data-retract] .skill-flow__wire-head {
     animation: none;
   }
 }
