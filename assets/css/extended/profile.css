@@ -189,6 +189,11 @@ body.list:has(.profile) .main .profile {
 .site-dock .profile-dock {
   width: auto;
   margin: 0;
+}
+
+/* Only the visible panel takes the pointer; the outer padding is transparent
+   headroom for magnified icons and must not block the page beneath it. */
+.site-dock .profile-dock-panel {
   pointer-events: auto;
 }
 

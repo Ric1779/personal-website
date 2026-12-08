@@ -7,7 +7,10 @@
   const JITTER_X = 0.08;
   const JITTER_Y = 22;
   const ARROW_GAP = 5;
-  // Keep in sync with --sf-back-* in skill-flow.css.
+  const REVEAL_PAD = 24;
+  // Keep in sync with --sf-back-* and the stage height transition in
+  // skill-flow.css.
+  const STAGE_MS = 300;
   const BACK_STEP = 110;
   const BACK_POP = 120;
   const BACK_DRAW = 140;
@@ -234,14 +237,27 @@
       btn.addEventListener("click", () => select(node));
 
       if (variant === "child") {
-        const track = (key, value) => () => {
-          node[key] = value;
+        const update = (fn) => () => {
+          fn();
           swellChild(node);
         };
-        btn.addEventListener("pointerenter", track("pointed", true));
-        btn.addEventListener("pointerleave", track("pointed", false));
-        btn.addEventListener("focus", track("focused", true));
-        btn.addEventListener("blur", track("focused", false));
+        btn.addEventListener(
+          "pointerenter",
+          update(() => (node.pointed = true)),
+        );
+        btn.addEventListener(
+          "pointerleave",
+          update(() => (node.pointed = node.muted = false)),
+        );
+        // Mouse clicks focus the button too; only keyboard focus counts as hover.
+        btn.addEventListener(
+          "focus",
+          update(() => (node.focused = btn.matches(":focus-visible"))),
+        );
+        btn.addEventListener(
+          "blur",
+          update(() => (node.focused = false)),
+        );
       }
       return node;
     }
@@ -250,8 +266,11 @@
     // navbar icon of the current page, so the selected path can be traced.
     const selected = (node) => node === active || path.includes(node);
 
+    // A just-deselected card stays muted until the pointer leaves it, so the
+    // click visibly turns the hover look off.
     function swellChild(node) {
-      const on = Boolean(node.pointed || node.focused || selected(node));
+      const hover = !node.muted && (node.pointed || node.focused);
+      const on = Boolean(hover || selected(node));
       if (node.button.hasAttribute("data-on") === on) return;
       node.button.toggleAttribute("data-on", on);
       aim(node.jelly, 0, on ? 1 + swellOf(node.button) : 1);
@@ -291,7 +310,9 @@
 
     topNodes.forEach((node, i) => {
       node.button.addEventListener("pointerenter", () => hoverTop(i));
-      node.button.addEventListener("focus", () => hoverTop(i));
+      node.button.addEventListener("focus", () => {
+        if (node.button.matches(":focus-visible")) hoverTop(i);
+      });
     });
     topRow.addEventListener("pointerleave", () => hoverTop(restTop()));
     topRow.addEventListener("focusout", (event) => {
@@ -362,6 +383,29 @@
       bands.push(band);
     }
 
+    // Scrolls so a newly opened band's lowest card sits REVEAL_PAD above the
+    // fixed bottom dock (or the viewport bottom without one), without pushing
+    // its parent off the top. Waits for the stage to finish growing first, since
+    // the page can't scroll past its current height.
+    async function reveal(band) {
+      await wait(STAGE_MS);
+      if (!band.parent.button.isConnected || !bands.includes(band)) return;
+      const bottom =
+        stage.getBoundingClientRect().top +
+        Math.max(
+          ...band.nodes.map((n) => n.button.offsetTop + n.button.offsetHeight),
+        );
+      const dock = document
+        .querySelector(".site-dock .profile-dock-panel")
+        ?.getBoundingClientRect();
+      const floor = dock?.height ? dock.top : window.innerHeight;
+      const room = band.parent.button.getBoundingClientRect().top - REVEAL_PAD;
+      const dy = Math.min(bottom + REVEAL_PAD - floor, room);
+      if (Math.abs(dy) >= 1) {
+        window.scrollBy({ top: dy, behavior: reduce ? "auto" : "smooth" });
+      }
+    }
+
     // Clicks during a collapse are held until it finishes; only the latest
     // one runs.
     let busy = false;
@@ -373,12 +417,20 @@
         return;
       }
       busy = true;
-      const reopen = node.kids.length > 0 && path[node.depth] !== node;
+      // Clicking the selected card, or an open one, closes and deselects it.
+      const deselect = node === active || path[node.depth] === node;
       await collapseTo(node.depth, node);
-      if (reopen) openBand(node);
-      active = node;
+      if (deselect) {
+        active = null;
+        node.muted = true;
+      } else {
+        if (node.kids.length) openBand(node);
+        active = node;
+      }
       paint();
       layout();
+      if (deselect && !node.depth) hoverTop(restTop());
+      if (!deselect && node.kids.length) reveal(bands[bands.length - 1]);
       busy = false;
 
       const next = queued;
